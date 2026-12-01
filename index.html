@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Little Black Dress — You Live to Fly</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css">
+<script defer src="js/fields.js"></script><script defer src="js/core.js"></script><script defer src="js/cart-store.js"></script><script defer src="js/cart.js"></script><script defer src="js/app.js"></script>
+</head>
+<body>
+<div id="page"><a class="skip-link" href="#main-content">Skip to product</a>
+<header class="site-header"><a class="wordmark" href="./index.html">YOU LIVE TO FLY</a><button id="open-cart" class="text-button">Cart (<span id="cart-count">0</span>)</button></header>
+<main class="product" id="main-content" tabindex="-1">
+<div class="product-photos"><img class="hero-photo" src="assets/dress-front.png" width="600" height="800" alt="Little Black Dress with a jeweled neckline and sheer organza hem"><img class="detail-photo" src="assets/dress-detail.png" width="806" height="1024" alt="Little Black Dress laid flat, showing its organza sash and fabric detail" loading="lazy"></div>
+<section class="product-info"><p class="eyebrow">YOU LIVE TO FLY</p><h1>Little Black Dress</h1>
+<p class="product-description">The stunning little black dress features a jeweled neckline and a softly ruffled hem of sheer organza. Also features attached extra long sash made of organza at the neckline which can be tied into a bow or worn loosely around the neck like a scarf. Body of dress made of semi-sheer knit with random velvet lines across fabric. Wear this with heels to your next event and make a statement.</p>
+<div class="order-box"><p class="eyebrow">CUSTOM DESIGN ORDER</p><p>Every custom piece is cut from these numbers. Measure over underwear or a thin top, tape snug but not tight.</p>
+<button id="open-order" class="button primary">Proceed with Custom Order</button></div>
+<details class="terms"><summary>Custom Design Order Terms</summary><ul><li>A 50% deposit is required before work begins.</li><li>Minimum turnaround is 3 weeks from cleared deposit and complete brief.</li><li>Production and shipping are additional.</li><li>2 revision rounds included; additional rounds or changes of concept are quoted separately.</li><li>Deposits are nonrefundable once design work has begun.</li><li>After final approval, the design is locked and no further changes can be made.</li><li>We correct any errors on our side free of charge — notify us within 7 days.</li><li>By placing a custom order, you confirm you have read and accept these terms and that you hold rights to any materials you provide.</li></ul></details>
+</section>
+</main><footer class="site-footer"><span>YOU LIVE TO FLY</span><span>Custom Design Order</span></footer>
+</div>
+
+<dialog id="order-dialog" aria-labelledby="dialog-title">
+<div class="dialog-layout">
+<header class="dialog-header"><div><p class="eyebrow">YOU LIVE TO FLY</p><h2 id="dialog-title">Custom Design Order</h2></div><button id="close-order" class="icon-button" aria-label="Close body profile">×</button></header>
+<nav class="progress" aria-label="Profile steps"><ol id="step-rail"></ol></nav>
+<div class="workspace">
+<aside class="avatar-panel" aria-label="Body preview">
+<div class="avatar-toolbar"><span id="avatar-label" class="eyebrow">WOMEN · BODY PREVIEW</span><button id="collapse-avatar" class="text-button" aria-expanded="true" aria-controls="avatar-stage">Hide preview</button></div>
+<div id="avatar-stage" class="avatar-stage"><div id="fallback-host" aria-label="Illustrative body outline"></div><div id="webgl-host"></div><span id="preview-measure" class="preview-measure"></span><div class="avatar-stage-footer"><span id="avatar-mode">2D preview</span><button id="reset-view" class="text-button" hidden aria-label="Reset avatar to front view">Front view</button></div></div>
+</aside>
+<section class="form-panel"><div class="form-scroll">
+<div class="step-heading"><p class="eyebrow" id="step-count"></p><h3 id="step-title" tabindex="-1"></h3><p id="step-description"></p></div>
+<p id="order-error" class="form-error" role="alert" tabindex="-1" hidden></p><p id="storage-error" class="form-error" role="status" hidden>Your progress cannot be saved in this browser. Keep this page open until you finish.</p>
+<div id="step-body"></div>
+<div id="step-announcement" class="sr-only" aria-live="polite"></div>
+</div><div class="step-actions"><button id="back" class="button secondary">Back</button><button id="next" class="button primary">Continue</button></div>
+</section>
+</div>
+<footer class="dialog-footer"><button id="reset-profile" class="text-button">Clear profile</button></footer>
+</div>
+</dialog>
+<dialog id="cart-dialog" aria-labelledby="cart-heading"><header class="cart-header"><div><p class="eyebrow">YOU LIVE TO FLY</p><h2 id="cart-heading" tabindex="-1">Your cart</h2></div><button id="close-cart" class="icon-button" aria-label="Close cart">×</button></header><p id="cart-notice" role="status"></p><div id="cart-items"></div><p id="cart-empty">Your cart is currently empty.</p><div id="cart-summary"><span id="cart-total-count"></span></div><footer class="cart-footer"><button id="continue-shopping" class="button primary">Continue shopping</button></footer></dialog>
+<noscript><p class="noscript">Enable JavaScript to enter measurements and use the cart.</p></noscript>
+</body></html>
+

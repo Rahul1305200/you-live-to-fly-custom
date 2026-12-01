@@ -1,0 +1,8 @@
+/* Neutral mannequin finish: smooth nipple relief without changing the profile. */
+(function(root){'use strict';
+root.createYLFMannequinFinish=function(reference){
+ const patches=[-.105,.105].map(cx=>{const support=[],surface=[];for(let i=0;i<reference.length;i+=3){const dx=(reference[i]-cx)/.04,dy=(reference[i+1]-1.171)/.04,r=Math.hypot(dx,dy);if(reference[i+2]<.11)continue;const basis=[1,dx,dy,dx*dx,dx*dy,dy*dy];if(r>=.65&&r<=1.1)support.push({i,basis});if(r<.70){const t=Math.max(0,Math.min(1,(r-.25)/.45));surface.push({i,basis,weight:1-t*t*(3-2*t)});}}return {support,surface};});
+ function fit(support,positions){const m=Array.from({length:6},()=>Array(7).fill(0));for(const {i,basis:b} of support){for(let j=0;j<6;j++){for(let k=0;k<6;k++)m[j][k]+=b[j]*b[k];m[j][6]+=b[j]*positions[i+2];}}for(let col=0;col<6;col++){let best=col;for(let row=col+1;row<6;row++)if(Math.abs(m[row][col])>Math.abs(m[best][col]))best=row;if(Math.abs(m[best][col])<1e-10)return null;[m[col],m[best]]=[m[best],m[col]];const divisor=m[col][col];for(let k=col;k<7;k++)m[col][k]/=divisor;for(let row=0;row<6;row++)if(row!==col){const factor=m[row][col];for(let k=col;k<7;k++)m[row][k]-=factor*m[col][k];}}return m.map(row=>row[6]);}
+ return function finish(positions,block){if(block==='men')return positions;const strength=block==='unisex'?.5:1;for(const patch of patches){const coeff=fit(patch.support,positions);if(!coeff)continue;for(const {i,basis,weight} of patch.surface){const smooth=basis.reduce((sum,v,k)=>sum+v*coeff[k],0);const delta=Math.max(-.012,Math.min(.012,smooth-positions[i+2]));positions[i+2]+=delta*weight*strength;}}return positions;};
+};
+})(globalThis);
